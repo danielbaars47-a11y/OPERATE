@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>OPERATE · 4A research calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#14364a;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:980px;margin:auto;padding:30px 26px}
+header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c8d6dc;padding-bottom:15px}header b{font-size:15px;letter-spacing:2px}
+.badge{font-size:12px;letter-spacing:1px;font-weight:700;color:#70420a;background:#fff0d6;padding:6px 12px;border-radius:4px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.13;margin:28px 0 10px;letter-spacing:-.8px}p{margin:6px 0 15px}
+.intro{max-width:815px;color:#405c6a}article{display:grid;grid-template-columns:1.22fr 1fr;gap:20px;margin-top:24px}
+form,aside{border-radius:14px;padding:24px}form{background:white;border:1px solid #d5e0e5}aside{background:#12384b;color:white;display:flex;flex-direction:column}
+h2{font-size:18px;margin:0}button,input{font:inherit}button{cursor:pointer;border:none;background:none;border-radius:6px;padding:8px 11px;color:#006962;font-weight:600}button:hover{background:#e8f4f3}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cb830c;outline-offset:3px}
+#example{font-size:14px;padding:6px 9px;background:#edf6f6}.field,fieldset{margin:18px 0 0;padding:0;border:0;min-width:0}label,legend{font-size:15px;font-weight:650;padding:0}
+.entry,.choices{display:flex;gap:9px;align-items:center;margin-top:6px}.entry{border:1px solid #96aeb8;border-radius:6px;padding-right:12px}.entry span{font-size:14px;white-space:nowrap;color:#526b77}
+input[type=text]{min-width:0;width:100%;padding:10px 12px;border:none;border-radius:6px;color:#12384b;background:#fff;font-variant-numeric:tabular-nums}
+.choices label{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:500;cursor:pointer;border:1px solid #96aeb8;border-radius:6px;padding:10px 4px}
+.choices label:has(:checked){background:#e2f5ef;border-color:#06766c}input[type=radio]{accent-color:#006962;margin:0 3px 0 0}
+small{display:block;color:#526b77;font-size:13px;margin-top:5px}.actions{margin-top:22px}
+.primary{padding:12px 18px;background:#006961;color:white;flex:1}.primary:hover{background:#004e49}
+.eyebrow{font-size:12px;color:#afe6dd;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}
+#result{font-size:clamp(38px,5vw,56px);font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:10px 0 0;overflow-wrap:anywhere}
+#status{font-size:18px;line-height:1.4;margin-top:4px}aside p{font-size:14px;color:#d4e5e9}aside hr{border:0;border-top:1px solid #507080;width:100%;margin:16px 0}
+#demo{font-weight:bold;font-size:13px;color:#ffe1a1;margin-bottom:12px}#demo:empty{display:none}
+#detail{font-variant-numeric:tabular-nums}aside .warning{margin-top:auto;background:#21495b;padding:15px;border-radius:7px;color:white;font-size:14px}
+details{margin-top:17px;border-bottom:1px solid #cfdee3;padding:10px 0 15px;font-size:14px}summary{cursor:pointer;font-weight:bold}code{display:block;white-space:normal;overflow-wrap:anywhere;padding:12px;background:white;margin:10px 0}
+footer{margin-top:18px;font-size:13px;color:#496675}#error{font-size:14px;color:#983b11;font-weight:600;margin:10px 0 0}#error:empty{display:none}
+@media(max-width:720px){main{padding:18px 14px}article{grid-template-columns:1fr;gap:14px}form,aside{padding:18px}.choices label{font-size:14px}h1{margin-top:22px}.row{gap:6px}}
+</style></head>
+<body><main>
+<header><b>OPERATE &nbsp; / &nbsp; 4A</b><span class="badge">RESEARCH ONLY · v1.0</span></header>
+<h1>Symptomatic gallstone disease</h1>
+<p class="intro">Estimated probability that gallstone disease explains the presenting abdominal pain at the first emergency visit after bariatric surgery. For adults with a gallbladder in situ. Use the first examination and initial lab results available before imaging results.</p>
+<article><form autocomplete="off" novalidate id="inputs">
+<div class="row"><h2>First assessment</h2><button type="button" id="example">Load example</button></div>
+<div class="field"><label for="age">Age at presentation</label><div class="entry"><input type="text" inputmode="decimal" id="age" aria-describedby="ageHelp"><span>years</span></div><small id="ageHelp">18 years or older. Use decimal age if available.</small></div>
+<fieldset><legend>Right upper quadrant tenderness</legend>
+<div class="choices"><label><input type="radio" name="ruq" value="1">Present</label><label><input type="radio" name="ruq" value="0">Absent</label><label><input type="radio" name="ruq" value="?">Unknown</label></div>
+<small>Use the examiner’s finding on palpation. Reported pain alone is insufficient.</small></fieldset>
+<div class="field"><label for="bili">Total bilirubin</label><div class="entry"><input type="text" inputmode="decimal" id="bili" aria-describedby="unit"><span>µmol/L</span></div><small id="unit">Confirm µmol/L before entry. Values in mg/dL require conversion.</small></div>
+<div class="field"><label for="alt">ALT (ALAT)</label><div class="entry"><input type="text" inputmode="decimal" id="alt"><span>U/L</span></div></div>
+<div class="actions"><button type="submit" class="primary">Calculate risk</button><button type="reset">Clear</button></div>
+<p role="alert" id="error"></p>
+</form>
+<aside aria-live="polite" id="panel" tabindex="-1">
+<div class="eyebrow">Estimated probability</div>
+<div id="result">—</div><div id="status">Enter all four findings.</div>
+<p id="detail">Unknown or missing inputs leave the probability unavailable.</p><div id="demo"></div>
+<hr><h2>Interpreting the estimate</h2>
+<p>The 5% threshold is a research comparison for targeted biliary investigation. The original equation was developed in 463 patients with 71 cases. Independent validation is pending.</p>
+<div class="warning"><b>Do not use for clinical decisions.</b><br>Any score can coexist with internal herniation or other urgent disease. A low score cannot establish safe discharge.</div>
+</aside></article>
+<details><summary>Equation, units and limitations</summary>
+<code id="formula"></code>
+<p>T = 1 for tenderness on examination and 0 for documented absence. For validation, use age in days divided by 365.2425, rounded to two decimals. Logarithms are base 2. Enter positive quantified laboratory results in the stated units. Do not enter a detection limit as a measured value. Decimal points and decimal commas are accepted. Omit thousands separators.</p>
+<p>The threshold uses the unrounded probability. The displayed value is a model estimate. Development data could not establish that laboratory results always preceded imaging. No treatment or discharge recommendation is generated.</p></details>
+<footer>OPERATE · SEH 4A v1.0 · 16 December 2026 &nbsp; / &nbsp; Offline calculation. This page sends no data and uses no persistent storage. Do not enter identifiers.</footer>
+<noscript>Enable JavaScript locally to calculate a research estimate.</noscript>
+</main><script>
+function score4A(age,tender,bili,alt){
+ if(![age,tender,bili,alt].every(Number.isFinite) || age<18 ||
+   ![0,1].includes(tender) || bili<=0 || alt<=0) return null;
+ const lp=-7.22776876744247+0.320979229918659*(age/10)+1.94119191882895*tender+
+    0.714146081276461*Math.log2(bili)+0.196486977659705*Math.log2(alt);
+ const p=1/(1+Math.exp(-lp));
+ return {lp,p,flag:p>=0.05};
+}
+const el=id=>document.getElementById(id);
+const form=el('inputs');
+let demo=false;
+el('formula').textContent='L = −7.22776876744247 + 0.320979229918659 × (age / 10) + 1.94119191882895 × T + 0.714146081276461 × log₂(total bilirubin) + 0.196486977659705 × log₂(ALT). Probability = 1 / (1 + exp(−L)).';
+function clearEstimate(){
+ el('result').textContent='—';el('status').textContent='Enter all four findings.';
+ el('detail').textContent='Unknown or missing inputs leave the probability unavailable.';
+ el('error').textContent='';el('demo').textContent='';demo=false;
+}
+function num(id){
+ const v=el(id).value.trim();
+ return /^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(v)?Number(v.replace(',','.')):NaN;
+}
+form.addEventListener('reset',clearEstimate);form.addEventListener('input',clearEstimate);
+window.addEventListener('pageshow',()=>form.reset());
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const age=num('age'),b=num('bili'),a=num('alt'),t=form.elements.namedItem('ruq').value;
+ const value=score4A(age,t==='1'?1:t==='0'?0:NaN,b,a);
+ if(!value){clearEstimate(); el('error').textContent=!(age>=18)?'Enter a valid age of at least 18 years.':
+ !['0','1'].includes(t)?'Tenderness is unknown or missing. No score is available.':
+ !(b>0)?'Enter a positive total bilirubin in µmol/L.':'Enter a positive ALT in U/L.';return;}
+ const pct=value.p*100;
+ el('result').textContent=pct<.005?'<0.01%':pct>99.995?'>99.99%':(Math.abs(pct-5)<.005&&pct!==5?(pct<5?'<5.00%':'>5.00%'):pct.toFixed(2)+'%');
+ el('status').textContent=value.flag?'At or above 5%':'Below 5%';
+ el('detail').textContent='Linear predictor '+value.lp.toFixed(5)+' · Compared before rounding.';
+ el('error').textContent=age>100||b>1000||a>10000?'Outside a development quality-check range. Verify the values and units before using this estimate in research.':'';
+ el('demo').textContent=demo?'Synthetic example':'';
+ if(window.matchMedia('(max-width:720px)').matches) el('panel').scrollIntoView({block:'nearest'});
+});
+el('example').addEventListener('click',()=>{
+ form.reset();el('age').value='50';form.elements.namedItem('ruq').value='1';
+ el('bili').value='16';el('alt').value='32';demo=true;form.requestSubmit();
+});
+</script></body></html>
