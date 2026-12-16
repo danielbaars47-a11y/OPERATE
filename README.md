@@ -2,6 +2,10 @@
 
 [Read the 11-page report](reports/OPERATE_SEH_univariable.pdf) · [Analysis code](analysis/SEH_560_beoordeeld_20261215/u1.R) · 15 December 2026
 
+**[Open the OPERATE 4A research calculator](https://operate-4a.dpbaars.chatgpt.site)**
+
+Model 4A combines age, right upper quadrant tenderness, total bilirubin and ALT. The linked calculator uses all four findings together. The linked report evaluates each predictor separately. External validation of 4A is pending. Use the calculator for research only.
+
 **Question.** How well does one finding at the first emergency department (SEH) visit after bariatric surgery predict confirmed symptomatic gallstone disease explaining the presenting abdominal pain?
 
 **Cohort.** One first episode per patient. Clinical review excluded seven of 88 initial cases, leaving **560 patients (81 cases, 479 controls)**. Confirmation could occur later in the same episode.
