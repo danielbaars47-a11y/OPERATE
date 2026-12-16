@@ -21,3 +21,10 @@ analysis/.venv/
 **/prive/
 .Rhistory
 .Rproj.user/
+
+# Local-only analysis environment and generated reports
+node_modules/
+tmp/
+.venv/
+.Renviron
+*.log
