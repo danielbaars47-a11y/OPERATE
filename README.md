@@ -4,6 +4,19 @@
 
 Model 4A estimates whether **definitive symptomatic gallstone disease explains the abdominal pain at the first emergency department (SEH) presentation after bariatric surgery**. Confirmation can occur later in the same episode. The intended assessment follows examination and initial blood tests. The registry cannot establish that results always preceded imaging. External validation is pending. A low score cannot exclude internal herniation or establish safe discharge.
 
+## Why four predictors?
+
+We prioritised **age, right upper quadrant (RUQ) tenderness on examination, total bilirubin and ALT** before comparing model performance. Age was recorded for everyone. Tenderness identifies where palpation elicits pain, while bilirubin and ALT provide complementary information about biliary obstruction and liver injury. We considered clinical relevance, completeness, overlap and observed univariable associations. We had already reviewed outcomes and did not use a p-value cutoff to choose predictors.
+
+**Why stop at four?** Each input required one slope. We used the [Riley et al. sample size method (BMJ 2020)](https://doi.org/10.1136/bmj.m441) with each model’s observed case fraction, an assumed Nagelkerke R² of 0.15 and target shrinkage of at least 0.90. The [calculation](analysis/SEH_560_beoordeeld_20261215/panels.R) also limited expected optimism in R² to 0.05 and targeted a margin of error of five percentage points for the outcome proportion.
+
+| Model | Complete records (cases) | Estimated minimum | Difference |
+|---|---:|---:|---:|
+| 4A · four predictors | 463 (71) | 397 | 66 above |
+| 5A · adds patient-reported RUQ pain | 432 (67) | 494 | 62 below |
+
+Adding reported pain left **31 fewer patients** with a score. In the same 432 patients, the optimism-corrected AUC increased by 0.008 (paired 95% CI −0.006 to 0.040). We retained 4A for wider coverage and lower complexity given the uncertain gain. These sample sizes depend on the assumed predictive strength. At an assumed R² of 0.10, even 4A would require 606 patients. The calculations do not account for earlier predictor selection.
+
 ## Start here
 
 | Your goal | What you need |
